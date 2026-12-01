@@ -178,8 +178,137 @@ public class AutenticacionBLL
 }
 ```
 
+## Configure MDIParent1
+
+**using**
+
+```csharp
+using InventarioAC.EL;
+using InventarioAC.BLL;
+```
+
+**Modifique el constructor de MDIParent1** 
+
+```csharp
+Credencial credencial = null;
+
+public MDIParent1(Credencial credencial)
+{
+    InitializeComponent();
+    this.credencial = credencial;
+}
+```
+
+**Modifique el evento Load**
+
+```csharp
+private void MDIParent1_Load(object sender, EventArgs e)
+{
+    this.toolStripStatusLabel1.Text = "Usuario: " + this.credencial.Empleado.Nombre + " " + this.credencial.Empleado.Apellido;
+}
+```
+
 ## Diseño del formulario FormAutenticacion 
 
 ![alt text](./img/FormAutenticacion.png)  
 
-:warning: MATERIAL PENDIENTE de completar en esta guía; pero para la tarea del 27 de noviembre de 2026 es más que suficiente.  
+
+<table>
+<tr>
+<th>Nombre</th>
+<th>Descripción</th>
+<tr>
+<td>txtUsuario</td>
+<td>Cuadro de texto para ingresar el nombre del usuario</td>
+</tr>
+<tr>
+<td>txtContrasena</td>
+<td>Cuadro de texto para ingresar la contraseña</td>
+</tr>
+</tr>
+<tr>
+<td>btnIniciarSesion</td>
+<td>Botón para iniciar sesión en la aplicación</td>
+</tr>
+<tr>
+<td>chkMostrarContrasena</td>
+<td>Casilla de verificación para mostrar u ocultar la contraseña</td>
+</tr>
+<tr>
+<td>btnCerrar</td>
+<td>Botón para cerrar la aplicación</td>
+</tr>
+</table>
+
+**Agregue la capa BLL y la capa EL en FormAutenticacion**
+
+```csharp
+using InventarioAC.BLL;
+using InventarioAC.EL;
+```
+
+**Evento Click del botón btnIniciarSesion**
+
+```csharp
+private void btnIniciarSesion_Click(object sender, EventArgs e)
+{
+    if (String.IsNullOrEmpty(txtUsuario.Text) || String.IsNullOrEmpty(txtContrasena.Text))
+    {
+        MessageBox.Show("Ingrese usuario y contraseña", "Autenticación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+    else
+    {
+        Credencial cred = new Credencial();
+        cred.Usuario = txtUsuario.Text.Trim();
+        cred.Contrasena = txtContrasena.Text.Trim();
+        Credencial credencial = AutenticacionBLL.Autenticar(cred);
+        if (credencial != null && credencial.Valida == true)
+        {
+            MDIParent1 mdi = new MDIParent1(credencial);
+            this.Hide();
+            mdi.Show();
+        }
+        else
+        {
+            MessageBox.Show("Credenciales incorrectas", "Acceso denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+}
+```
+
+**Programe el evento CheckedChanged de la casilla de verificación chkMostrarContrasena**
+
+```csharp
+private void chkMostrarContrasena_CheckedChanged(object sender, EventArgs e)
+{
+    if (chkMostrarContrasena.Checked)
+    {
+        txtContrasena.PasswordChar = '\0';
+    }
+    else
+    {
+        txtContrasena.PasswordChar = '*';
+    }
+}
+```
+
+**Programe el evento Click del botón btnCerrar**
+
+```csharp
+private void btnCerrar_Click(object sender, EventArgs e)
+{
+    Application.Exit();
+}
+```
+
+## Configure el formulario FormAutenticacion en el método Main de la clase Program
+
+```csharp
+static void Main()
+{
+    // To customize application configuration such as set high DPI settings or default font,
+    // see https://aka.ms/applicationconfiguration.
+    ApplicationConfiguration.Initialize();
+    Application.Run(new FormAutenticacion());
+}
+```
