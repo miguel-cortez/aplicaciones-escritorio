@@ -1,7 +1,8 @@
-# Compra de producto
+# Proceso transaccional  
 
-:warning: El proceso no está terminado. Tiene la parte lógica de las capas DAL y BLL; pero la interfaz gráfica donde se capturan los datos solo se ha simulado mediante un botón donde se llena una compra con datos estáticos (como se explicó el 2/12/2006).  
+:warning: El proceso no está terminado. Tiene la parte lógica de las capas DAL y BLL; pero la interfaz gráfica donde se capturan los datos solo se ha simulado mediante un botón donde se llena una compra con datos estáticos (como se explicó el :calendar: 02/12/2006).  
 
+## 1. Diseñe el formulario FormCompras  
 :books: El formulario se diseña en la capa `InventarioAC.UI` 
 
 ![alt text](./img/FormCompras.png)  
@@ -10,9 +11,9 @@ Nombre del botón `btnRegistrarCompra`
 
 :mega: La programación del botón `btnRegistrarCompra` se muestra casi al final de esta guía para evitar que genere errores (necesita crear varias clases antes - estas clases se muestran a continuación).  
 
-## Clases de la capa `InvenarioAC.EL` 
+## 2. Agregue las clases de la capa InvenarioAC.EL  
 
-**Clase `Cliente`**  
+### 2.1 Clase Cliente  
 
 ```csharp
 public class Cliente
@@ -22,7 +23,7 @@ public class Cliente
 }
 ```
 
-**Clase `Proveedor`**  
+### 2.2 Clase Proveedor  
 
 ```csharp
 public class Proveedor
@@ -44,7 +45,7 @@ public class Proveedor
 }
 ```
 
-**Clase `DetalleCompra`**  
+### 2.3 Clase DetalleCompra  
 
 ```csharp
 public class DetalleCompra
@@ -59,7 +60,7 @@ public class DetalleCompra
 }
 ```  
 
-**Clase `Compra`**  
+### 2.4 Clase Compra  
 
 ```csharp
 public class Compra
@@ -80,9 +81,9 @@ public class Compra
 }
 ```
 
-## Clases de la capa `InventarioAC.DAL` 
+## 3. Agregue las clases de la capa InventarioAC.DAL  
 
-**Clase `ClienteDAL` 
+### 3.1 Clase ClienteDAL  
 
 :warning: Está pendiente; pero no es necesaria por el momento.
 
@@ -94,7 +95,7 @@ public class ClienteDAL
 ```
 
 
-**Clase `ProveedorDAL`**  
+### 3.2  Clase ProveedorDAL  
 
 ```csharp
 public class ProveedorDAL : ICatalogo<Proveedor>
@@ -150,7 +151,7 @@ public class ProveedorDAL : ICatalogo<Proveedor>
 }
 ```
 
-**Clase `CompraDAL`**  
+### 3.3 Clase CompraDAL  
 
 ```csharp
 public class CompraDAL
@@ -308,9 +309,9 @@ public class CompraDAL
 }
 ```
 
-##Clases de la capa `InventarioAC.BLL`  
+## 4. Agregue las clases de la capa InventarioAC.BLL  
 
-**Clase `ClienteBLL`**
+### 4.1 Clase ClienteBLL  
 
 :warning: El código está pendiente; pero no es necesario por el momento.  
 
@@ -320,7 +321,7 @@ public class ClienteBLL
 }
 ```
 
-**Clase `ProveedorBLL`**
+### 4.2 Clase ProveedorBLL  
 
 ```csharp
 public class ProveedorBLL
@@ -340,7 +341,7 @@ public class ProveedorBLL
 }
 ```
 
-**Clase `CompraBLL`**  
+### 4.3 Clase CompraBLL  
 
 ```csharp
 public class CompraBLL
@@ -360,9 +361,9 @@ public class CompraBLL
 }
 ```
 
-## Formulario de compras
+## 5. Programe el formulario de compras  
 
-Este es el formulario que diseñó al inicio. Ahora va a programar el único botón que tiene para probar el proceso de compras.   
+:books: Recuerde que ya lo diseñó, solo va a programar el botón.
 
 ![alt text](./img/FormCompras.png)  
 
@@ -410,17 +411,16 @@ private void btnRegistrarCompra_Click(object sender, EventArgs e)
 }
 ```
 
-## Agregar una opción en el formulario MDIParent1
+## 6. Agregue un nuevo menú en el formulario MDIParent1  
 
 Se agregará una opción para acceder al formulario de compras desde el menú del formulario MDIParent1.  
 
 ![alt text](./img/MenuProcesos.png)  
 
-En la opción `Compras` del menú agregue la siguiente programación para ingresar al formulario de compras ( :pushpin: no olvide que el proceso de compras solo es un avance) 
+En la opción `Compras` del menú agregue la siguiente programación para ingresar al formulario de compras.
 
 ```csharp
 FormCompras form = new FormCompras();
 form.MdiParent = this;
 form.Show();
 ``` 
-
