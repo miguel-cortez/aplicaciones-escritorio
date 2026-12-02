@@ -11,7 +11,7 @@ Nombre del botón `btnRegistrarCompra`
 
 :mega: La programación del botón `btnRegistrarCompra` se muestra casi al final de esta guía para evitar que genere errores (necesita crear varias clases antes - estas clases se muestran a continuación).  
 
-## 2. Agregue las clases de la capa InvenarioAC.EL  
+## 2. Agregue las clases de la capa InventarioAC.EL  
 
 ### 2.1 Clase Cliente  
 
