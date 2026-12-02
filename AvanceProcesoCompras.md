@@ -2,6 +2,14 @@
 
 :warning: El proceso no está terminado. Tiene la parte lógica de las capas DAL y BLL; pero la interfaz gráfica donde se capturan los datos solo se ha simulado mediante un botón donde se llena una compra con datos estáticos (como se explicó el 2/12/2006).  
 
+:books: El formulario se diseña en la capa `InventarioAC.UI` 
+
+![alt text](./img/FormCompras.png)  
+
+Nombre del botón `btnRegistrarCompra` 
+
+:mega: La programación del botón `btnRegistrarCompra` se muestra casi al final de esta guía para evitar que genere errores (necesita crear varias clases antes - estas clases se muestran a continuación).  
+
 ## Clases de la capa `InvenarioAC.EL` 
 
 **Clase `Cliente`**  
@@ -354,11 +362,9 @@ public class CompraBLL
 
 ## Formulario de compras
 
-:warning: Solo para probar la funcionalidad lógica de las capas relacionadas con el registro de compras. Falta el diseño del formulario y la programación completa de dicho formulario.  
+Este es el formulario que diseñó al inicio. Ahora va a programar el único botón que tiene para probar el proceso de compras.   
 
 ![alt text](./img/FormCompras.png)  
-
-Nombre del botón `btnRegistrarCompra` 
 
 **Programación del evento `Click` del botón `btnRegistrarCompra`** 
 
@@ -403,3 +409,12 @@ private void btnRegistrarCompra_Click(object sender, EventArgs e)
         MessageBox.Show("La compra no fue registrada", "Agregar compra", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 }
 ```
+
+## Agregar una opción en el formulario MDIParent1
+
+Se agregará una opción para acceder al formulario de compras desde el menú del formulario MDIParent1.  
+
+![alt text](./img/MenuProcesos.png)  
+
+En la opción `Compras` del menú agregue la siguiente programación para ingresar al formulario de compras (:exclamation: no olvide que el proceso de compras solo es un avance -  NO ESTÁ FINALIZADO) 
+
