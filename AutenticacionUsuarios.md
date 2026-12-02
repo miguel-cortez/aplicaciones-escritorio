@@ -141,8 +141,6 @@ public class AutenticacionDAL
             using (SqlConnection conn = ConexionBD.Conectar())
             {
                 SqlCommand cmd = new SqlCommand(@"SELECT Id FROM Usuarios WHERE Usuario = @Usuario AND Contrasena = HASHBYTES('SHA2_256', @Contrasena)", conn);
-                //cmd.Parameters.AddWithValue("@Usuario", credencial.Usuario);
-                //cmd.Parameters.AddWithValue("@Contrasena", credencial.Contrasena );
                 cmd.Parameters.Add("@Usuario", SqlDbType.VarChar, 50).Value = credencial.Usuario;
                 cmd.Parameters.Add("@Contrasena", SqlDbType.VarChar, 100).Value = credencial.Contrasena;
                 SqlDataReader lector = cmd.ExecuteReader();

@@ -24,8 +24,8 @@ GO
 IF OBJECT_ID(N'Usuarios',N'U') IS NULL
 CREATE TABLE Usuarios(
 	Id INT NOT NULL,
-	Login VARCHAR(15) NOT NULL,
-	Password VARBINARY(255) NOT NULL,
+	Usuario VARCHAR(15) NOT NULL,
+	Contrasena VARBINARY(255) NOT NULL,
 	CONSTRAINT UsuariosPk PRIMARY KEY(Id),
 	CONSTRAINT UsuariosFk1 FOREIGN KEY (Id) REFERENCES Empleados(Id)
 )
@@ -62,10 +62,10 @@ CREATE TABLE Inventarios(
 	Id INT NOT NULL IDENTITY(1,1),
 	Codigo CHAR(25) NULL,
 	Descripcion VARCHAR(150) NULL,
-	ProductoId INT NOT NULL,
-	UnidadId INT NOT NULL,
 	Stock SMALLINT NOT NULL,
 	Precio MONEY NOT NULL,
+	ProductoId INT NOT NULL,
+	UnidadId INT NOT NULL,
 	CONSTRAINT InventariosPk PRIMARY KEY(Id),
 	CONSTRAINT InventariosFk1 FOREIGN KEY (ProductoId) REFERENCES Productos(Id),
 	CONSTRAINT InventariosFk2 FOREIGN KEY (UnidadId) REFERENCES Unidades(Id)
@@ -122,6 +122,5 @@ INSERT INTO Inventarios(Codigo, Descripcion, Stock, Precio, ProductoId, UnidadId
 INSERT INTO Inventarios(Codigo, Descripcion, Stock, Precio, ProductoId, UnidadId) VALUES('11856325','PAPEL BOND FACELA TAMANO CART 8.5x11 , 75 GRS, 98% BLANCO',17, 7.30, 3,2);
 INSERT INTO Inventarios(Codigo, Descripcion, Stock, Precio, ProductoId, UnidadId) VALUES('10504','BORRADOR PELIKAN PASTEL 2U',5, 0.7, 4,2);
 INSERT INTO Empleados(Codigo, Nombre, Apellido, Telefono, Correo) VALUES('MACV', 'Miguel Ángel','Cortez Vásquez',null, 'mcortez_vasquez@yahoo.com');
-INSERT INTO Usuarios(Id, Login,Password) VALUES(1,'miguel',HASHBYTES('SHA2_256','admin'));
+INSERT INTO Usuarios(Id, Usuario,Contrasena) VALUES(1,'miguel',HASHBYTES('SHA2_256','admin'));
 INSERT INTO Proveedores(Codigo, Nombre) VALUES('LT156', 'Progresa')
-```
