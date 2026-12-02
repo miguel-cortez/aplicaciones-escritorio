@@ -310,9 +310,9 @@ public class CompraDAL
 
 ##Clases de la capa `InventarioAC.BLL`  
 
-**Clase `Cliente`**
+**Clase `ClienteBLL`**
 
-:warning: Pendiente; pero no es necesaria por el momento.
+:warning: El código está pendiente; pero no es necesario por el momento.  
 
 ```csharp
 public class ClienteBLL
@@ -320,7 +320,7 @@ public class ClienteBLL
 }
 ```
 
-**Clase `Proveedor`**
+**Clase `ProveedorBLL`**
 
 ```csharp
 public class ProveedorBLL
@@ -417,4 +417,10 @@ Se agregará una opción para acceder al formulario de compras desde el menú de
 ![alt text](./img/MenuProcesos.png)  
 
 En la opción `Compras` del menú agregue la siguiente programación para ingresar al formulario de compras (:exclamation: no olvide que el proceso de compras solo es un avance -  NO ESTÁ FINALIZADO) 
+
+```csharp
+FormCompras form = new FormCompras();
+form.MdiParent = this;
+form.Show();
+``` 
 
