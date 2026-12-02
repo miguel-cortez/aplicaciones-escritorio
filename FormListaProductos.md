@@ -145,6 +145,7 @@ private void dgvProductos_CellMouseClick(object sender, DataGridViewCellMouseEve
                     );
 
                 EventoActualizarProducto(producto);
+                this.Dispose();
                 break;
             case 6: // Eliminar
                 if (MessageBox.Show("¿Está seguro de eliminar el registro?",
